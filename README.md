@@ -6,7 +6,7 @@ This repository is a fork of [`Luscii/.github`](https://github.com/Luscii/.githu
 
 ## Release notes
 
-[`.github/release-drafter.yml`](.github/release-drafter.yml) is the Release Drafter (v7) base that OMRON repositories extend. It groups each merged PR once, under the first category that matches its labels, and strips the conventional-commit prefix from each entry. Everything no other category takes lands under 🔧 Internal Changes, so the notes have no `What's Changed` heading.
+[`.github/release-drafter.yml`](.github/release-drafter.yml) is the Release Drafter base (v7 and v8) that OMRON repositories extend. It groups each merged PR once, under the first category that matches its labels, and strips the conventional-commit prefix from each entry. Everything no other category takes lands under 🔧 Internal Changes, so the notes have no `What's Changed` heading.
 
 | Category | Labels |
 |---|---|
@@ -38,7 +38,7 @@ latest: false
 
 A Go module adds `tag-template: "v$RESOLVED_VERSION"`; see [Version tags](#version-tags).
 
-The workflow must run `release-drafter/release-drafter@v7` or later; v5 and v6 cannot read this file.
+The workflow must run `release-drafter/release-drafter` v7 or v8; v5 and v6 cannot read this file. The base sets no `change-template`, because v8 refuses v7's variable names and v7 prints v8's literally. A repository that sets its own needs the names of the version it runs.
 
 ### Changing it
 
